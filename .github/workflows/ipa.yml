@@ -21,6 +21,13 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/EcranCode.app Payload/
           zip -qry EcranCode.ipa Payload
+      - name: Vérifier le contenu de l'app
+        working-directory: ios
+        run: |
+          test -f Payload/EcranCode.app/EcranCode
+          test -f Payload/EcranCode.app/Frameworks/WebRTC.framework/WebRTC
+          plutil -p Payload/EcranCode.app/Info.plist
+          ls -lh EcranCode.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: EcranCode-ipa
