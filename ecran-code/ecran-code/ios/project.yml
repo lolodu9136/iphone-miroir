@@ -1,0 +1,33 @@
+name: EcranCode
+options:
+  bundleIdPrefix: fr.ecrancode
+  deploymentTarget:
+    iOS: "27.0"
+packages:
+  WebRTC:
+    url: https://github.com/stasel/WebRTC.git
+    exactVersion: 159.0.0
+targets:
+  EcranCode:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: WebRTC
+      - sdk: ScreenCaptureKit.framework
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Écran par code
+        UILaunchScreen: {}
+        UIBackgroundModes: [screen-capture]
+        NSScreenCaptureUsageDescription: L'écran est envoyé au navigateur dont tu as tapé le code.
+        NSLocalNetworkUsageDescription: Permet une connexion directe quand le navigateur est sur le même réseau.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.ecrancode.app
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
